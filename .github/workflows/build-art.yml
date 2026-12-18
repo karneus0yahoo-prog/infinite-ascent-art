@@ -1,0 +1,31 @@
+name: Build portrait art
+
+on:
+  push:
+    paths:
+      - '.github/workflows/build-art.yml'
+      - '.github/scripts/build-portraits.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install sharp
+        run: npm install sharp@0.33.5 --no-audit --no-fund
+      - name: Build portrait WebP files
+        run: node .github/scripts/build-portraits.js
+      - name: Commit portraits
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add art/portraits
+          git diff --cached --quiet || git commit -m "Add 11 portrait WebP cards (512x688)"
+          git push
