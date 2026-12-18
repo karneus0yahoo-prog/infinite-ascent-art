@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/build-ui-hands.yml'
+      - 'art/ui/src/build-hands.js'
   workflow_dispatch:
 permissions:
   contents: write
